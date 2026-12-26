@@ -1,0 +1,425 @@
+.asem .asem-ok { color: #007017; }
+.asem .asem-neg { color: #b32d2e; }
+.asem .asem-warn { color: #996800; }
+.asem .asem-big { font-size: 26px; font-weight: 600; margin: 4px 0 10px; }
+.asem .asem-cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.asem .asem-col { flex: 1 1 420px; min-width: 300px; }
+.asem .asem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 12px 0; }
+.asem .asem-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 4px 16px 14px; margin: 12px 0; }
+.asem .asem-grid .asem-card { margin: 0; }
+/* Schede delle attività: il piede (Incassi, Costi, Resta, Riproponi) resta in fondo, qualunque sia la lunghezza di partecipanti e date */
+.asem .asem-grid.asem-more { align-items: stretch; }
+.asem .asem-grid.asem-more > .asem-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.asem .asem-grid.asem-more > .asem-card > h2 { padding-right: 28px; }
+.asem .asem-bulk-pick { position: absolute; top: 10px; right: 12px; margin: 0; }
+.asem .asem-grid.asem-more > .asem-card > p:last-child { margin-top: auto; padding-top: 1em; margin-bottom: 0; } /* Incassi, Costi e Resta subito sotto i partecipanti; in fondo resta solo «Riproponi» */
+.asem .asem-card h2, .asem .asem-card h3 { margin-top: 12px; }
+.asem .asem-kv { width: 100%; border-collapse: collapse; }
+.asem .asem-kv td { padding: 3px 0; }
+.asem .asem-kv td:last-child { text-align: right; }
+.asem .asem-filters { margin: 12px 0; }
+.asem .asem-detail { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 8px 12px; margin: 8px 0; }
+.asem .asem-detail summary { cursor: pointer; }
+.asem .asem-months { margin: 8px 0; max-width: 560px; }
+.asem .asem-filter-select .asem-filter { width: 130px; }
+.asem .asem-info { margin-top: 6px; }
+.asem .asem-info.asem-info-warn { color: #996800; font-weight: 600; }
+.asem .asem-line { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 8px 12px; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.asem .asem-line .asem-line-title { flex: 1 1 220px; font-weight: 600; }
+.asem .asem-total { font-size: 18px; }
+.asem .asem-change { font-size: 18px; font-weight: 600; }
+.asem .asem-quick button { margin-right: 6px; }
+.asem .asem-form th { width: 190px; }
+
+/* Popup di licenza non in regola */
+.asem-overlay { position: fixed; inset: 0; background: rgba(20, 20, 20, .78); z-index: 100000; display: flex; align-items: center; justify-content: center; }
+.asem-overlay-box { background: #fff; border-radius: 6px; max-width: 520px; width: calc(100% - 32px); padding: 8px 28px 22px; box-shadow: 0 10px 40px rgba(0, 0, 0, .4); }
+.asem-overlay-box h2 { margin-top: 18px; }
+.asem .asem-attach { margin: 4px 0; }
+.asem .asem-attach ul { margin: 6px 0; padding-left: 16px; list-style: disc; }
+.asem form.asem-inline { display: inline; }
+.asem .asem-shot { cursor: pointer; }
+.asem .asem-doc-info { margin-left: 8px; }
+.asem .asem-tabs { margin: 12px 0 16px; }
+
+/* Marchio ufficiale: indaco #1F218C, verde salvia #5F8579, giallo #EFCA5C */
+.asem { --asem-brand: #1F218C; --asem-sage: #5F8579; --asem-yellow: #EFCA5C; }
+.asem .asem-logo { float: right; margin: 0 0 8px 16px; width: 150px; height: auto; }
+.asem .asem-card > h2:first-child { border-left: 4px solid var(--asem-brand); padding-left: 10px; }
+
+.asem-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.asem-modal { background: #fff; border-radius: 6px; padding: 20px 24px; max-width: 460px; width: 100%; max-height: 90vh; overflow: auto; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+.asem-modal h2 { margin-top: 0; }
+.asem-modal label { display: block; }
+.asem-modal input.regular-text { width: 100%; max-width: none; }
+
+/* Configurazione guidata */
+.asem-wizard:not(.asem-wiz-js) [data-wiz=back],.asem-wizard:not(.asem-wiz-js) [data-wiz=next],.asem-wizard:not(.asem-wiz-js) .asem-wiz-count{display:none}
+.asem-wiz-step{max-width:820px}
+.asem-wiz-more{margin:12px 0}
+.asem-wiz-stepper{margin:10px 0 18px;max-width:820px}
+.asem-wiz-where{display:block;font-weight:600;margin-bottom:6px;min-height:1.4em}
+.asem-wiz-stepper ol{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.asem-wiz-stepper li{flex:1;font-size:12px;color:#646970;border-top:4px solid #dcdcde;padding-top:5px}
+.asem-wiz-stepper li.done{border-color:#2271b1;color:#1d2327}
+.asem-wiz-stepper li.current{border-color:#2271b1;color:#1d2327;font-weight:600}
+.asem-wiz-dot{display:none}
+.asem-wizard:not(.asem-wiz-js) .asem-wiz-stepper{display:none}
+.asem-wiz-more>summary{cursor:pointer;color:#2271b1}
+
+/* Listini di un evento: tre colonne su schermo largo, impilati su schermo stretto */
+.asem-pl{display:grid;gap:8px;max-width:560px}
+.asem-pl-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 90px;gap:8px;align-items:center}
+.asem-pl-head{font-weight:600}
+.asem-pl-price{display:flex;align-items:center;gap:4px}
+.asem-pl-price input{min-width:0;width:100%}
+
+/* Tabelle larghe (Libro soci, Rubrica, Occupazione): scorrono da sole a ogni larghezza, la pagina resta ferma */
+.asem .asem-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Schermi stretti: le tabelle larghe scorrono da sole, la pagina resta ferma */
+@media (max-width:782px){
+	#wpbody-content table.widefat:not(.wp-list-table){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+	.asem-pl-row{grid-template-columns:minmax(0,1fr) 90px}
+	.asem-pl-row .asem-pl-name{grid-column:1 / -1}
+	.asem-pl-head{display:none}
+	#wpbody-content input.regular-text,#wpbody-content input.large-text,#wpbody-content textarea.large-text{max-width:100%;box-sizing:border-box}
+}
+
+/* Importi su una riga; Incassa e Sospendi con area di tocco di 44 px; Sospendi dentro «Altro» */
+.asem .asem-money{white-space:nowrap}
+.asem details.asem-more{display:inline-block;vertical-align:middle}
+.asem details.asem-more summary{cursor:pointer;color:#2271b1}
+.asem details.asem-more form{margin-top:.4rem}
+@media (max-width:782px){
+	.asem .button.asem-tap,.asem details.asem-more summary{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 1em;margin:.25rem .5rem .25rem 0}
+	.asem table.asem-fullw{display:table!important;width:100%;overflow:visible}
+}
+
+/* Telefono: Cassa senza pulsanti ripetuti (le schede in alto li hanno già) e Rubrica a schede compatte, una per persona */
+@media (max-width:782px){
+	.asem-quick{display:none}
+	#wpbody-content table.widefat.asem-cards:not(.wp-list-table){display:block;overflow:visible;border:0;background:transparent;box-shadow:none}
+	table.asem-cards thead,table.asem-cards tbody{display:block}
+	table.asem-cards thead tr{display:flex;flex-wrap:wrap;gap:.25rem .75rem;padding:0 0 .5rem}
+	table.asem-cards thead th{display:none;border:0;padding:0}
+	table.asem-cards thead th:has(a){display:block}
+	table.asem-cards thead th a{display:inline-flex;align-items:center;min-height:44px}
+	table.asem-cards tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .75rem;align-items:center;background:#fff;border:1px solid #c3c4c7;border-radius:8px;margin:0 0 .6rem;padding:.35rem .9rem .6rem}
+	table.asem-cards tbody td{display:block;border:0;padding:.1rem 0;grid-column:1 / -1}
+	table.asem-cards tbody td[data-label]::before{content:attr(data-label) " ";color:#50575e}
+	table.asem-cards tbody td:empty{display:none}
+	table.asem-cards tbody td.asem-card-name{grid-column:1;grid-row:1;font-size:1.1em}
+	table.asem-cards tbody td.asem-card-open{grid-column:2;grid-row:1}
+	table.asem-cards tbody td.asem-card-open .button{min-height:44px;display:inline-flex;align-items:center}
+	table.asem-cards tbody td[data-label="Tessera"]{grid-row:2;grid-column:1 / -1}
+	table.asem-cards tbody td[colspan]{display:block}
+}
+
+/* Telefono: le schede in cima a ogni pagina stanno su una riga che scorre (su 4 righe occupavano 190 px prima del contenuto) */
+@media (max-width:782px){
+	.asem .asem-tabs{position:relative;display:flex;flex-wrap:nowrap;gap:.35rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:8px 0 12px}
+	.asem .asem-tabs::-webkit-scrollbar{display:none}
+	.asem .asem-tabs .nav-tab{flex:none;float:none;margin:0;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+	/* un segno (freccia con sfumatura) quando ci sono altre schede di lato; la classe la mette admin.js, e non cambia la larghezza della riga */
+	.asem .asem-tabs.asem-tabs-r::after,.asem .asem-tabs.asem-tabs-l::before{content:"›";content:"›" / "";position:sticky;flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;width:32px;font-size:26px;line-height:1;color:var(--asem-accent,#2271b1);pointer-events:none;z-index:1}
+	.asem .asem-tabs.asem-tabs-r::after{right:0;margin-left:-32px;background:linear-gradient(to right,rgba(240,240,241,0),#f0f0f1 65%)}
+	.asem .asem-tabs.asem-tabs-l::before{content:"‹";content:"‹" / "";left:0;margin-right:-32px;background:linear-gradient(to left,rgba(240,240,241,0),#f0f0f1 65%)}
+}
+
+/* Telefono: avvisi raccolti, elenchi a blocchi («Mostra altri») */
+.asem details.asem-alerts{margin:16px 0}
+.asem.asem-ui details.asem-alerts>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:0 12px;background:var(--asem-warn-soft,#fcf9e8);border:1px solid var(--asem-warn-ink,#996800);border-radius:8px;list-style:revert}
+.asem.asem-ui details.asem-alerts[open]>summary{margin-bottom:8px}
+.asem details.asem-alerts>.notice{margin:0 0 8px}
+.asem details.asem-section{margin:12px 0;padding:0;max-width:900px}
+.asem.asem-ui details.asem-section>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:6px 12px;list-style:revert}
+.asem details.asem-section[open]>summary{border-bottom:1px solid #dcdcde}
+.asem details.asem-section>.form-table{margin:0;padding:0 12px 8px}
+.asem .asem-more [hidden]{display:none!important}
+@media (max-width:782px){
+	.asem .asem-more-btn{margin:.5rem 0 1rem}
+	.asem .asem-more-btn .button{width:100%;min-height:44px}
+}
+
+/* Calendario delle date di un evento (mese o settimana) */
+.asem .asem-cal-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.asem .asem-cal-views { margin-left: auto; }
+.asem .asem-cal-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.asem .asem-cal-grid th { font-weight: 600; padding: 4px; text-align: center; background: #f6f7f7; border: 1px solid #dcdcde; }
+.asem .asem-cal-day { vertical-align: top; height: 72px; padding: 3px; border: 1px solid #dcdcde; }
+.asem .asem-cal-other { background: #f6f7f7; color: #8c8f94; }
+.asem .asem-cal-today { background: #fcf9e8; }
+.asem .asem-cal-n { display: block; font-size: 12px; color: #50575e; }
+.asem .asem-cal-s { display: block; margin-top: 2px; padding: 2px 4px; font-size: 12px; line-height: 1.3; border-radius: 3px; background: #e6f0fa; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asem .asem-cal-full { background: #fbeaea; color: #b32d2e; }
+.asem .asem-cal-off { background: #f0f0f1; color: #8c8f94; text-decoration: line-through; }
+@media (max-width: 600px) { .asem .asem-cal-day { height: 56px; } .asem .asem-cal-s { font-size: 11px; padding: 1px 2px; } }
+
+/* Telefono: i moduli dentro le schede (conti, attività) vanno a colonna e non escono dalla scheda */
+@media (max-width:782px){
+	.asem .asem-card{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+	.asem .asem-card .form-table,.asem .asem-card .form-table tbody,.asem .asem-card .form-table tr,.asem .asem-card .form-table th,.asem .asem-card .form-table td{display:block;width:100%;box-sizing:border-box;padding-left:0;padding-right:0}
+	.asem .asem-card .form-table th{padding-bottom:2px}
+	.asem .asem-card select{max-width:100%;box-sizing:border-box} /* una tendina con nomi lunghi non allarga la pagina */
+	.asem .asem-card .form-table input[type=text],.asem .asem-card .form-table select{max-width:100%;box-sizing:border-box}
+	.asem .asem-card .form-table input[type=text][size]{width:auto;max-width:45%}
+	.asem .asem-card .form-table .description{margin-top:6px}
+}
+.asem .asem-cal-pick { margin: 6px 0 10px; }
+.asem .asem-dates { margin: 6px 0 12px; max-height: 260px; overflow-y: auto; }
+.asem .asem-dates li { margin: 0; padding: 4px 0; border-bottom: 1px solid #f0f0f1; }
+
+/* ==========================================================================
+   Nuovo aspetto (stile del gestionale SaaS, docs/RESTYLE.md). Tutto sotto .asem-ui:
+   non tocca menu, barra né stili di WordPress fuori dalle nostre pagine.
+   La vecchia grafica non esiste più: lo stile vale sempre.
+   ========================================================================== */
+@font-face { font-family: 'Montserrat'; font-weight: 500; font-display: swap; src: url('fonts/Montserrat-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: swap; src: url('fonts/Montserrat-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: swap; src: url('fonts/Montserrat-Bold.woff2') format('woff2'); }
+
+.asem.asem-ui {
+	--asem-accent: #1F218C;
+	--asem-accent-ink: #fff;
+	--asem-bg: #F5F6FA;
+	--asem-card: #fff;
+	--asem-ink: #181A2E;
+	--asem-muted: #5D6078;
+	--asem-line: #E2E5EE;
+	--asem-ok-soft: #E6EFEB;
+	--asem-ok-ink: #3D6256;
+	--asem-warn-soft: #FCF3D3;
+	--asem-warn-ink: #6B4F00;
+	--asem-danger: #B42318;
+	--asem-danger-soft: #FDECEA;
+	--asem-info-soft: #E8E9FB;
+	--asem-r-field: 12px;
+	--asem-r-group: 16px;
+	--asem-r-sheet: 24px;
+	font-family: Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-weight: 500;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--asem-ink);
+}
+.asem.asem-ui h1 { font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--asem-ink); }
+.asem.asem-ui h2 { font-size: 17px; line-height: 1.4; font-weight: 600; color: var(--asem-ink); }
+.asem.asem-ui .description, .asem.asem-ui .asem-caption { font-size: 13px; line-height: 1.4; color: var(--asem-muted); }
+.asem.asem-ui a { color: var(--asem-accent); }
+.asem.asem-ui :focus-visible { outline: 2px solid var(--asem-accent); outline-offset: 2px; box-shadow: none; }
+
+/* Pulsanti: i .button di WordPress, ridisegnati solo qui dentro */
+.asem.asem-ui .button, .asem.asem-ui .page-title-action {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	min-height: 44px; padding: 0 16px; border-radius: var(--asem-r-field);
+	border: 1px solid var(--asem-line); background: var(--asem-card); color: var(--asem-ink);
+	font: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; box-shadow: none; vertical-align: middle;
+}
+.asem.asem-ui .button:hover, .asem.asem-ui .page-title-action:hover { background: var(--asem-bg); color: var(--asem-ink); border-color: var(--asem-line); }
+.asem.asem-ui .button-primary, .asem.asem-ui .page-title-action { background: var(--asem-accent); border-color: var(--asem-accent); color: var(--asem-accent-ink); }
+.asem.asem-ui .button-primary:hover, .asem.asem-ui .page-title-action:hover { background: var(--asem-accent); border-color: var(--asem-accent); color: var(--asem-accent-ink); filter: brightness(1.12); }
+.asem.asem-ui .button-small { min-height: 36px; padding: 0 12px; font-size: 14px; }
+.asem.asem-ui .button[disabled], .asem.asem-ui .button.disabled { opacity: .5; cursor: not-allowed; }
+
+/* Campi: 48 px, testo 16, bordo e fuoco chiari */
+.asem.asem-ui input[type=text], .asem.asem-ui input[type=email], .asem.asem-ui input[type=password], .asem.asem-ui input[type=number],
+.asem.asem-ui input[type=search], .asem.asem-ui input[type=tel], .asem.asem-ui input[type=url], .asem.asem-ui input[type=date],
+.asem.asem-ui input[type=time], .asem.asem-ui input[type=datetime-local], .asem.asem-ui select, .asem.asem-ui textarea {
+	min-height: 48px; padding: 8px 14px; border: 1px solid #8A8EA8; border-radius: var(--asem-r-field);
+	background-color: var(--asem-card); color: var(--asem-ink); font: inherit; font-size: 16px; box-shadow: none;
+}
+.asem.asem-ui select:not([multiple]) { padding-right: 32px; } /* lo spazio della freccia: il testo non ci finisce sotto */
+.asem.asem-ui textarea { min-height: 96px; line-height: 1.5; }
+.asem.asem-ui input:focus, .asem.asem-ui select:focus, .asem.asem-ui textarea:focus { border-color: var(--asem-accent); outline: 2px solid var(--asem-accent); outline-offset: 0; box-shadow: none; }
+.asem.asem-ui input[type=checkbox], .asem.asem-ui input[type=radio] { accent-color: var(--asem-accent); }
+
+/* Riquadri e gruppi di righe: un riquadro, molte righe separate da una linea; niente ombre */
+.asem.asem-ui .asem-card, .asem.asem-ui .asem-detail, .asem.asem-ui .asem-line { border-color: var(--asem-line); border-radius: var(--asem-r-group); box-shadow: none; }
+.asem.asem-ui .asem-card > h2:first-child { border-left: 0; padding-left: 0; }
+.asem.asem-ui .asem-group { background: var(--asem-card); border: 1px solid var(--asem-line); border-radius: var(--asem-r-group); margin: 12px 0; padding: 0; list-style: none; overflow: hidden; }
+.asem.asem-ui .asem-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; margin: 0; color: inherit; text-decoration: none; }
+.asem.asem-ui .asem-row + .asem-row, .asem.asem-ui .asem-group > li + li > .asem-row { border-top: 1px solid var(--asem-line); }
+.asem.asem-ui a.asem-row:hover { background: var(--asem-bg); }
+.asem.asem-ui .asem-row-main { flex: 1; min-width: 0; }
+.asem.asem-ui .asem-row-title { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asem.asem-ui .asem-row-detail { display: block; font-size: 13px; line-height: 1.4; color: var(--asem-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asem.asem-ui .asem-row-value { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+/* Etichette di stato: fondo chiaro, testo scuro, sempre con la parola */
+.asem.asem-ui .asem-badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.asem.asem-ui .asem-badge-ok { background: var(--asem-ok-soft); color: var(--asem-ok-ink); }
+.asem.asem-ui .asem-badge-warn { background: var(--asem-warn-soft); color: var(--asem-warn-ink); }
+.asem.asem-ui .asem-badge-danger { background: var(--asem-danger-soft); color: var(--asem-danger); }
+.asem.asem-ui .asem-badge-info { background: var(--asem-info-soft); color: var(--asem-accent); }
+.asem.asem-ui .asem-badge-neutral { background: var(--asem-bg); color: var(--asem-muted); }
+
+/* Avatar con le iniziali (tre colori del marchio, sempre lo stesso per la stessa persona) */
+.asem.asem-ui .asem-avatar { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; font-size: 14px; font-weight: 700; }
+.asem.asem-ui .asem-av-0 { background: var(--asem-info-soft); color: var(--asem-accent); }
+.asem.asem-ui .asem-av-1 { background: var(--asem-ok-soft); color: var(--asem-ok-ink); }
+.asem.asem-ui .asem-av-2 { background: var(--asem-warn-soft); color: var(--asem-warn-ink); }
+
+/* Icone */
+.asem .asem-icon { width: 20px; height: 20px; flex: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; }
+
+/* Schermata vuota: dice cosa fare dopo */
+.asem.asem-ui .asem-empty { text-align: center; padding: 32px 16px; background: var(--asem-card); border: 1px solid var(--asem-line); border-radius: var(--asem-r-group); margin: 12px 0; }
+
+/* Stati con parola e non solo colore (le classi di oggi, con colori a contrasto) */
+.asem.asem-ui .asem-ok { color: var(--asem-ok-ink); }
+.asem.asem-ui .asem-neg { color: var(--asem-danger); }
+.asem.asem-ui .asem-warn { color: var(--asem-warn-ink); }
+
+/* Foglio dal basso (<dialog class="asem-sheet">) */
+.asem-sheet { border: 0; padding: 20px 16px 24px; border-radius: 24px 24px 0 0; max-width: 560px; width: 100%; margin: auto auto 0; box-shadow: 0 -8px 30px rgba(24, 26, 46, .16); }
+.asem-sheet::backdrop { background: rgba(24, 26, 46, .45); }
+
+/* Movimento spento per chi lo chiede */
+@media (prefers-reduced-motion: reduce) {
+	.asem.asem-ui *, .asem.asem-ui *::before, .asem.asem-ui *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Soci: filtri a tutta larghezza, azioni in cima (la prima piena, le altre con il contorno), elenco come gruppo di righe sul telefono */
+.asem.asem-ui .page-title-action ~ .page-title-action { background: var(--asem-card); border-color: var(--asem-line); color: var(--asem-ink); }
+.asem.asem-ui .asem-card-name .asem-avatar { width: 32px; height: 32px; font-size: 12px; margin-right: 8px; vertical-align: middle; }
+.asem.asem-ui .asem-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.asem.asem-ui .asem-filters input[type=search] { flex: 1 1 260px; min-width: 0; }
+.asem.asem-ui table.widefat { border-color: var(--asem-line); border-radius: var(--asem-r-group); box-shadow: none; overflow: hidden; border-collapse: separate; border-spacing: 0; }
+.asem.asem-ui table.widefat thead th { color: var(--asem-muted); font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--asem-line); }
+.asem.asem-ui table.widefat.striped > tbody > :nth-child(odd) { background: var(--asem-card); }
+.asem.asem-ui table.widefat td { border-bottom: 1px solid var(--asem-line); vertical-align: middle; }
+@media (max-width: 782px) {
+	#wpbody-content .asem.asem-ui table.widefat.asem-cards:not(.wp-list-table) { display: block; background: var(--asem-card); border: 1px solid var(--asem-line); border-radius: var(--asem-r-group); overflow: hidden; }
+	.asem.asem-ui table.asem-cards tbody tr { background: transparent; border: 0; border-radius: 0; margin: 0; padding: 12px 16px; }
+	.asem.asem-ui table.asem-cards tbody tr + tr { border-top: 1px solid var(--asem-line); }
+	.asem.asem-ui table.asem-cards tbody td { border: 0; }
+	.asem.asem-ui table.asem-cards tbody td.asem-card-name { display: flex; align-items: center; font-size: 15px; }
+	.asem.asem-ui table.asem-cards tbody td[data-label]::before { color: var(--asem-muted); font-size: 13px; }
+	.asem.asem-ui table.asem-cards thead tr { padding-bottom: 8px; }
+	.asem.asem-ui .asem-filters select, .asem.asem-ui .asem-filters .button { flex: 1 1 100%; }
+}
+
+/* Scheda socio a sezioni e foglio «Altro» */
+.asem.asem-ui .asem-form-section { margin: 28px 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--asem-line); }
+.asem.asem-ui .asem-form-section:first-of-type { margin-top: 12px; }
+.asem.asem-ui .form-table th { font-weight: 600; color: var(--asem-ink); }
+.asem-sheet-actions { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; }
+.asem-sheet-actions .button { justify-content: flex-start; }
+@media (min-width: 783px) { .asem-sheet { margin: auto; border-radius: 24px; } }
+.asem-sheet h2 { margin-top: 0; }
+
+/* Soldi: importi con cifre allineate; movimenti come righe sul telefono */
+.asem.asem-ui td.asem-ok, .asem.asem-ui td.asem-neg { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.asem.asem-ui .asem-total strong, .asem.asem-ui .asem-change { font-variant-numeric: tabular-nums; }
+.asem.asem-ui .asem-total { font-size: 18px; }
+.asem.asem-ui #asem-cash { background: var(--asem-card); }
+@media (max-width: 782px) {
+	#wpbody-content .asem.asem-ui table.widefat.asem-ledger:not(.wp-list-table) { display: block; background: var(--asem-card); border: 1px solid var(--asem-line); border-radius: var(--asem-r-group); overflow: hidden; }
+	.asem.asem-ui table.asem-ledger thead { display: none; }
+	.asem.asem-ui table.asem-ledger tbody { display: block; }
+	.asem.asem-ui table.asem-ledger tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 12px 16px; background: transparent; }
+	.asem.asem-ui table.asem-ledger tbody tr + tr { border-top: 1px solid var(--asem-line); }
+	.asem.asem-ui table.asem-ledger tbody td { display: block; grid-column: 1; border: 0; padding: 1px 0; min-width: 0; overflow-wrap: anywhere; }
+	.asem.asem-ui table.asem-ledger tbody td:first-child { font-size: 13px; color: var(--asem-muted); }
+	.asem.asem-ui table.asem-ledger tbody td:nth-child(2) { font-size: 15px; }
+	.asem.asem-ui table.asem-ledger:not(.asem-ledger-short) tbody td:nth-child(5) { grid-column: 2; grid-row: 1 / span 3; align-self: start; text-align: right; font-size: 16px; }
+	.asem.asem-ui table.asem-ledger-short tbody td:nth-child(4) { grid-column: 2; grid-row: 1 / span 3; align-self: start; text-align: right; font-size: 16px; }
+	.asem.asem-ui table.asem-ledger:not(.asem-ledger-short) tbody td:nth-child(6) { grid-column: 1 / -1; padding-top: 8px; }
+	.asem.asem-ui table.asem-ledger tbody td[colspan] { grid-column: 1 / -1; }
+}
+
+/* Il resto delle pagine: schede in cima, avvisi, riquadri e colonne con lo stesso stile */
+.asem.asem-ui .nav-tab-wrapper { border-bottom: 1px solid var(--asem-line); }
+.asem.asem-ui .nav-tab { border: 0; border-radius: var(--asem-r-field) var(--asem-r-field) 0 0; background: transparent; color: var(--asem-muted); font-weight: 600; margin: 0 4px 0 0; padding: 10px 14px; box-shadow: none; }
+.asem.asem-ui .nav-tab:hover { background: var(--asem-info-soft); color: var(--asem-accent); }
+.asem.asem-ui .nav-tab-active, .asem.asem-ui .nav-tab-active:hover { background: var(--asem-card); color: var(--asem-accent); box-shadow: inset 0 -3px 0 var(--asem-accent); }
+.asem.asem-ui .notice { border-radius: var(--asem-r-field); box-shadow: none; border-width: 1px; border-left-width: 4px; }
+.asem.asem-ui .notice-success { background: var(--asem-ok-soft); border-color: var(--asem-ok-ink); color: var(--asem-ok-ink); }
+.asem.asem-ui .notice-error { background: var(--asem-danger-soft); border-color: var(--asem-danger); color: var(--asem-danger); }
+.asem.asem-ui .notice-warning { background: var(--asem-warn-soft); border-color: var(--asem-warn-ink); color: var(--asem-warn-ink); }
+.asem.asem-ui .asem-card { background: var(--asem-card); padding: 4px 20px 16px; }
+.asem.asem-ui .asem-big { font-variant-numeric: tabular-nums; font-weight: 700; }
+.asem.asem-ui .asem-info.asem-info-warn { color: var(--asem-warn-ink); }
+.asem.asem-ui details > summary { min-height: 36px; display: list-item; }
+@media (max-width: 782px) {
+	.asem.asem-ui .asem-cols { gap: 0; }
+	.asem.asem-ui .asem-col { flex-basis: 100%; min-width: 0; }
+	.asem.asem-ui .asem-card { padding: 4px 16px 14px; }
+	.asem.asem-ui .nav-tab { border-radius: 999px; background: var(--asem-card); border: 1px solid var(--asem-line); box-shadow: none; }
+	.asem.asem-ui .nav-tab-active, .asem.asem-ui .nav-tab-active:hover { background: var(--asem-accent); color: var(--asem-accent-ink); border-color: var(--asem-accent); box-shadow: none; }
+}
+
+/* Cruscotto: le cose da fare prima; elenchi a righe dentro i riquadri */
+.asem.asem-ui .asem-section-title { font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
+.asem.asem-ui .asem-todo .asem-card ul { list-style: none; margin: 0; padding: 0; }
+.asem.asem-ui .asem-todo .asem-card li { margin: 0; padding: 10px 0; border-top: 1px solid var(--asem-line); }
+.asem.asem-ui .asem-todo .asem-card li:first-child { border-top: 0; }
+.asem.asem-ui .asem-todo .asem-card > h2:first-child { font-size: 17px; }
+
+/* Elenchi a righe (Risorse, Certificati…): una riga per elemento sul telefono, tabella dal computer */
+@media (max-width: 782px) {
+	#wpbody-content .asem.asem-ui table.widefat.asem-rows:not(.wp-list-table) { display: block; background: var(--asem-card); border: 1px solid var(--asem-line); border-radius: var(--asem-r-group); overflow: hidden; }
+	.asem.asem-ui table.asem-rows thead { display: none; }
+	.asem.asem-ui table.asem-rows tbody { display: block; }
+	.asem.asem-ui table.asem-rows tbody tr { display: block; padding: 12px 16px; background: transparent; }
+	.asem.asem-ui table.asem-rows tbody tr + tr { border-top: 1px solid var(--asem-line); }
+	.asem.asem-ui table.asem-rows tbody td { display: block; border: 0; padding: 2px 0; min-width: 0; overflow-wrap: anywhere; }
+	.asem.asem-ui table.asem-rows tbody td:first-child { font-size: 15px; font-weight: 600; padding-bottom: 4px; }
+	.asem.asem-ui table.asem-rows tbody td[data-label]::before { content: attr(data-label) ": "; color: var(--asem-muted); font-size: 13px; }
+	.asem.asem-ui table.asem-rows tbody td[colspan] { padding: 8px 0; }
+}
+
+/* Lavori lunghi: barra di avanzamento (LongJob::panel) */
+.asem-longjob-bar { width: 100%; max-width: 480px; height: 1.25em; }
+
+/* Vedi frontend.css: le immagini «lazy» con sizes="auto" non devono diventare alte 1500 px. */
+.asem.asem img { contain: none; contain-intrinsic-size: none; }
+
+/* Nuovo incasso: le voci lunghe («a carico di …») non allargano la pagina sul telefono */
+.asem-addbar select { max-width: 100%; }
+
+/* Pannello a 375 px: il campo del certificato medico e il pulsante dell'informativa privacy non allargano la pagina */
+.asem input[type=file] { max-width: 100%; box-sizing: border-box; }
+/* Campi per caricare file: il pulsante «Scegli file» come i pulsanti secondari di WordPress, non quello grigio del browser */
+.asem input[type=file]::file-selector-button { min-height: 30px; margin-right: 8px; padding: 0 10px; border: 1px solid #2271b1; border-radius: 3px; background: #f6f7f7; color: #2271b1; font: inherit; font-size: 13px; cursor: pointer; }
+.asem input[type=file]::file-selector-button:hover { background: #f0f0f1; border-color: #0a4b78; color: #0a4b78; }
+/* Pulsanti «elimina», «Togli» e «×» scritti con la sola classe button-link-delete: come i link rossi di WordPress, non il riquadro grigio del browser */
+.asem button.button-link-delete:not(.button) { margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; color: #b32d2e; font: inherit; text-decoration: underline; cursor: pointer; }
+.asem button.button-link-delete:not(.button):hover, .asem button.button-link-delete:not(.button):focus { color: #a00; }
+.asem .asem-chip button.button-link-delete:not(.button) { text-decoration: none; font-size: 1.1em; line-height: 1; padding: 0 2px; }
+.asem #asem-medical input[type=text] { max-width: 100%; box-sizing: border-box; }
+.asem form.asem-inline .button { max-width: 100%; box-sizing: border-box; white-space: normal; height: auto; min-height: 30px; }
+
+/* Pannello sul telefono: pulsanti con testo lungo, menu e campi larghi restano dentro lo schermo (copia di sicurezza, pagamenti, presenze, affiliazioni) */
+@media screen and (max-width: 782px) {
+	.asem .button { max-width: 100%; white-space: normal; height: auto; }
+	.asem select, .asem input.regular-text, .asem input.large-text { max-width: 100%; box-sizing: border-box; }
+}
+
+/* Pannello a 375 px: nei moduli larghi (spesa, rimborsi, documenti, inventario, app) ogni riga sta su tutta la larghezza e i campi restano dentro lo schermo */
+@media screen and (max-width: 782px) {
+	.asem .form-table, .asem .form-table > tbody, .asem .form-table > tbody > tr, .asem .form-table > tbody > tr > th, .asem .form-table > tbody > tr > td { display: block; width: 100%; max-width: 100%; box-sizing: border-box; }
+	.asem.asem-ui .asem-filters > p { min-width: 0; max-width: 100%; }
+}
+
+/* Bersagli del dito (audit 19/12/2026): i link di testo nelle liste e nelle celle e i «×» hanno un'area di tocco di almeno 24 px (desktop) e 44 px (telefono)
+   senza cambiare l'impaginazione: l'area in più è un riquadro invisibile attorno al link. */
+.asem td a:not(.button):not(.nav-tab),.asem li a:not(.button):not(.nav-tab),.asem .asem-card p a:not(.button),.asem .asem-chip button,.asem td button.button-link-delete{position:relative}
+.asem td a:not(.button):not(.nav-tab)::after,.asem li a:not(.button):not(.nav-tab)::after,.asem .asem-card p a:not(.button)::after,.asem .asem-chip button::after,.asem td button.button-link-delete::after{content:"";position:absolute;inset:-4px -3px}
+@media (max-width:782px){
+	.asem td a:not(.button):not(.nav-tab)::after,.asem li a:not(.button):not(.nav-tab)::after,.asem .asem-card p a:not(.button)::after,.asem .asem-chip button::after,.asem td button.button-link-delete::after{inset:-13px -4px}
+	.asem .asem-chip button.button-link-delete:not(.button){min-width:24px;min-height:24px}
+}
+
+/* Limiti e soglie: indice dei gruppi in alto, ogni gruppo a scomparsa (audit 19/12/2026) */
+.asem .asem-limits-index{margin:0 0 1rem;line-height:2.2}
+.asem .asem-limits-index a{display:inline-block;padding:0 .25rem}
+.asem details.asem-limits-group{margin:0 0 .75rem;scroll-margin-top:48px}
+.asem details.asem-limits-group>summary{cursor:pointer;list-style:revert;padding:.25rem 0}
+.asem details.asem-limits-group>summary h2{display:inline;margin:0;font-size:1.25rem}
+/* Scheda attività: la tabella dei dati sta nella colonna stretta e non deve farla sporgere */
+.asem .asem-card .form-table { width: 100%; table-layout: fixed; }
+.asem .asem-card .form-table th { width: 30%; }
+.asem .asem-card .form-table td { min-width: 0; overflow-wrap: anywhere; }
+.asem .asem-card .form-table input.regular-text, .asem .asem-card .form-table select, .asem .asem-card .form-table textarea { max-width: 100%; box-sizing: border-box; }
