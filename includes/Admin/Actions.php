@@ -2001,8 +2001,11 @@ final class Actions {
 				. ( $l['memberships'] ? ', ' . $l['memberships'] . ' iscrizioni registrate' : '' ) . ( $l['shifted'] ? ', saldi attuali invariati' : '' );
 		}
 		$lead = ! empty( $res['stopped'] ) ? \AssociazioneSemplice\Texts::t( 'Importazione fermata: quello che è già entrato resta e si può annullare in blocco da «Import già fatti».' ) . ' ' : 'Import completato. ';
-		$msg  = $lead . implode( '. ', $parts ) . '.' . ( $res['batch_id'] ? ' (Import n. ' . (int) $res['batch_id'] . ': puoi annullarlo in blocco da «Import già fatti».)' : '' );
-		if ( ! empty( $res['interrupted'] ) ) {
+		$lost = ! empty( $res['interrupted'] ) && ! $res['ledger']; // la prima nota si è interrotta: non è rimasto scritto nulla
+		$msg  = ( $lost ? '' : $lead ) . ( $parts ? implode( '. ', $parts ) . '.' : '' ) . ( $res['batch_id'] ? ' (Import n. ' . (int) $res['batch_id'] . ': puoi annullarlo in blocco da «Import già fatti».)' : '' );
+		if ( $lost ) {
+			$msg = trim( $msg . ' ' . \AssociazioneSemplice\Texts::t( 'La prima nota non è stata importata: il salvataggio si è interrotto e nessun movimento è stato registrato. Carica di nuovo il file.' ) );
+		} elseif ( ! empty( $res['interrupted'] ) ) {
 			$msg .= ' ' . \AssociazioneSemplice\Texts::t( 'L\'importazione della prima nota si era interrotta a metà: controlla i movimenti importati e, se serve, annulla tutta l\'importazione.' );
 		}
 		return array( $res['people'] && ! $res['ledger'] ? Ui::url( 'asem-people' ) : Ui::url( 'asem-ledger' ), $msg );

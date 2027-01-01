@@ -2,6 +2,7 @@
 namespace AssociazioneSemplice\Admin;
 
 use AssociazioneSemplice\Settings;
+use AssociazioneSemplice\Texts;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,6 +28,7 @@ final class MemberAccessChoice {
 			. '<li><strong>Svantaggi.</strong> I soci non hanno un account WordPress, quindi non possono usare altre funzioni del sito che lo richiedono (commentare da registrati, aree riservate di altri plugin). La posta del sito deve funzionare, perché il recupero della password e il link arrivano per email: provala prima.</li>'
 			. '</ul>'
 			. '<p><label><input type="radio" name="member_wp_users" value="1"' . checked( $wp, true, false ) . '> <strong>Anche con un utente WordPress per ogni socio</strong></label></p>'
+			. '<p class="description" style="margin-left:22px">' . esc_html( Texts::t( 'Attenzione: con questa scelta l\'import dei soci è molto più lento e per i file grandi bisogna premere «Riprendi l\'importazione» più volte.' ) ) . '</p>'
 			. '<ul style="margin:0 0 12px 22px;list-style:disc">'
 			. '<li><strong>Vantaggi.</strong> I soci hanno un account del sito con una password e possono usarlo anche con altri plugin che lo richiedono.</li>'
 			. '<li><strong>Svantaggi.</strong> Ogni socio è un utente del sito: la pagina di accesso di WordPress è esposta a tentativi di indovinare le password di tutti, le password dei soci vivono sul sito principale, e i plugin di sicurezza o di cache possono interferire con l\'accesso. Hai due archivi di persone da tenere allineati.</li>'

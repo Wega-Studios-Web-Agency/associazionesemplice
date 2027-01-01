@@ -4,7 +4,7 @@ Tags: association, members, nonprofit, events, accounting
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -135,6 +135,12 @@ The interface uses the Montserrat typeface (SIL Open Font License 1.1, copy in `
 The front-end style sheet and script (`assets/frontend.css` and `assets/frontend.js`) are shipped minified to load faster. The readable sources are in the public repository: https://github.com/Wega-Studios-Web-Agency/associazionesemplice (folder `assets`); they are minified with `minify-assets.pl` (in the same repository: `perl minify-assets.pl css|js input output`).
 
 == Changelog ==
+
+= 1.5.3 =
+* Other: ledger import saves everything or nothing
+* Other: imports with large registers no longer fail for lack of memory
+* Other: notice about importing with a WordPress user for each member
+Changelog of all versions: https://associazionesemplice.it/wordpress/changelog
 
 = 1.5.2 =
 * Improvement: faster activity list

@@ -1049,7 +1049,9 @@ class LedgerService {
 
 	/** Segna le righe di un giroconto come arrivate da un import (per poterlo annullare in blocco). */
 	public function tag_transfer( string $transfer_id, int $batch ): void {
-		$this->db()->update( Db::t( 'transactions' ), array( 'import_batch' => $batch ), array( 'transfer_id' => $transfer_id ) );
+		if ( false === $this->db()->update( Db::t( 'transactions' ), array( 'import_batch' => $batch ), array( 'transfer_id' => $transfer_id ) ) ) {
+			throw new \RuntimeException( 'Giroconto non salvato: riprova.' ); // senza il numero dell'import non si potrebbe annullare
+		}
 	}
 
 	/** Sposta il saldo iniziale di un conto (serve a non cambiare il saldo attuale dopo l'import di movimenti storici). */
@@ -1058,7 +1060,9 @@ class LedgerService {
 			return;
 		}
 		YearLock::assert_none_closed(); // il saldo iniziale cambia anche i saldi degli anni fiscali chiusi
-		$this->db()->query( $this->db()->prepare( 'UPDATE ' . Db::t( 'accounts' ) . ' SET opening_cents = opening_cents + %d WHERE id = %d', $delta, $account_id ) );
+		if ( false === $this->db()->query( $this->db()->prepare( 'UPDATE ' . Db::t( 'accounts' ) . ' SET opening_cents = opening_cents + %d WHERE id = %d', $delta, $account_id ) ) ) {
+			throw new \RuntimeException( 'Saldo iniziale non aggiornato: riprova.' );
+		}
 		Audit::log( 'account.opening_shifted', 'account', $account_id, array( 'delta_cents' => $delta ) );
 	}
 

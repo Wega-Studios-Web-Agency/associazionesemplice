@@ -2,6 +2,12 @@
 
 Qui trovi, versione per versione, cosa cambia. Testi semplici, pensati per chi usa il programma ogni giorno.
 
+## 1.5.3 – 2027-01-01
+- Altro: import della prima nota, si salva tutto o niente
+- Altro: import con anagrafiche grandi senza errore di memoria
+- Altro: avviso sull'import con un utente WordPress per ogni socio
+Changelog di tutte le versioni: https://associazionesemplice.it/wordpress/changelog
+
 ## 1.5.2 – 2026-12-23
 - Ottimizzazione: velocità elenco attività
 - Altro: scheda attività senza sporgenza a destra sul computer

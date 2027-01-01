@@ -343,11 +343,17 @@ final class ImportJob {
 	}
 
 	/**
-	 * La prima nota si scrive tutta in una volta, in un'unica transazione (tutto o niente). Se un giro muore proprio qui non si rifà da capo:
-	 * i movimenti potrebbero esserci già, e rifarli li raddoppierebbe. L'import si chiude con quello che c'è e si può annullare in blocco.
+	 * La prima nota si scrive tutta in una volta, in un'unica transazione: movimenti, iscrizioni delle quote, saldi iniziali e traccia per
+	 * l'annullo (tutto o niente). Se un giro muore proprio qui il database annulla tutto: non si rifà da solo (finirebbe ancora il tempo),
+	 * l'import si chiude e l'utente ricarica il file.
 	 */
 	private static function run_ledger( int $batch, array $plan, array &$job, array &$track ): void {
 		if ( ! empty( $job['ledger_started'] ) ) {
+			$db = Db::db();
+			$n  = (int) $db->get_var( $db->prepare( 'SELECT COUNT(*) FROM ' . Db::t( 'transactions' ) . ' WHERE import_batch = %d AND voided_at IS NULL', $batch ) );
+			if ( $n ) { // tabelle senza transazioni (non InnoDB): qualcosa è rimasto, l'import resta in elenco per poterlo annullare
+				$job['res_ledger'] = array( 'created' => $n, 'transfers' => 0, 'duplicates' => 0, 'skipped' => 0, 'failed' => array(), 'memberships' => 0, 'shifted' => 0 );
+			}
 			$job['ledger_interrupted'] = true;
 			$job['stage']              = 'done';
 			self::save( $batch, $job, $track );
@@ -355,14 +361,22 @@ final class ImportJob {
 		}
 		$job['ledger_started'] = true;
 		self::save( $batch, $job, $track );
+		$before = array( $job, $track );
 		try {
-			$job['res_ledger'] = ImportService::apply_ledger( $plan['ledger']['plan'], ! empty( $job['keep'] ), $batch, $track );
+			Plugin::ledger()->in_batch(
+				function () use ( $batch, $plan, &$job, &$track ) {
+					self::beat(); // per prima cosa: la riga del blocco resta ferma finché la transazione è viva, nessun altro giro può inserirsi
+					$job['res_ledger'] = ImportService::apply_ledger( $plan['ledger']['plan'], ! empty( $job['keep'] ), $batch, $track );
+					$job['stage']      = 'done';
+					self::write_state( $batch, $job, $track ); // esito e traccia per l'annullo insieme ai movimenti
+				}
+			);
 		} catch ( \Throwable $e ) {
-			$job['stage'] = 'done';
-			self::finish( $batch, $job, $track ); // come sempre: quello che è stato scritto si può annullare
+			list( $job, $track ) = $before; // della prima nota non è rimasto scritto nulla
+			$job['stage']        = 'done';
+			self::finish( $batch, $job, $track ); // soci e ospiti già entrati restano in elenco e si possono annullare
 			throw $e;
 		}
-		$job['stage'] = 'done';
 		self::save( $batch, $job, $track );
 	}
 
