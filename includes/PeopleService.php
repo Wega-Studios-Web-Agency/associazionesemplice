@@ -68,6 +68,17 @@ class PeopleService {
 		return $this->query_people( $f, false, true );
 	}
 
+	/**
+	 * Tutta l'anagrafica di {@see search()}, stesse persone nello stesso ordine, con le sole colonne che servono a riconoscere i doppioni e a
+	 * collegare le righe di un import: con anagrafiche grandi le schede intere non stanno in memoria.
+	 */
+	public function search_match(): array {
+		$db  = $this->db();
+		$flt = $this->people_filter( array(), Db::today() );
+		$sql = 'SELECT p.id, p.type, p.first_name, p.last_name, p.card_number, p.email, p.tax_code, p.phone, p.host_person_id, p.subject_kind FROM ' . Db::t( 'people' ) . ' p WHERE ' . implode( ' AND ', $flt[0] ) . ' ORDER BY p.last_name, p.first_name, p.id';
+		return $db->get_results( $flt[1] ? $db->prepare( $sql, $flt[1] ) : $sql, ARRAY_A ) ?: array(); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- nomi di tabella interni, valori nei segnaposto
+	}
+
 	/** Colonne dell'elenco leggero: quanto serve a scegliere una persona e ai filtri di stato (non tutte le colonne della scheda). */
 	const LIGHT_COLUMNS = 'p.id, p.type, p.first_name, p.last_name, p.card_number, p.level_id, p.family_head_id, p.host_person_id, p.suspended_at, p.wp_user_id, p.privacy_consent_at, p.rules_accepted_at, p.rules_accepted_version';
 

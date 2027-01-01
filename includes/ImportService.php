@@ -55,6 +55,7 @@ final class ImportService {
 		if ( count( $people_rows ) > Limits::get( 'import_max_rows' ) || count( $ledger_rows ) > Limits::get( 'import_max_rows' ) ) {
 			throw new \InvalidArgumentException( 'Il file ha più di ' . Limits::get( 'import_max_rows' ) . ' righe di soci o di movimenti: dividilo in più file.' ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- messaggio interno, mostrato solo dopo esc_html
 		}
+		self::assert_memory( count( $people_rows ), count( $ledger_rows ) ); // prima di caricare l'anagrafica: meglio un messaggio che l'errore di PHP
 		$out = array( 'people' => null, 'ledger' => null, 'ignored' => $ignored );
 		if ( $people_rows ) {
 			$default = MemberType::has_card( (string) ( $opts['default_type'] ?? '' ) ) ? $opts['default_type'] : MemberType::ORDINARY;
@@ -66,6 +67,27 @@ final class ImportService {
 			$out['ledger']    = array( 'plan' => $plan, 'summary' => LedgerImport::summary( $plan, array_map( 'strval', $names ) ) );
 		}
 		return $out;
+	}
+
+	/**
+	 * Stima, per eccesso, se per l'anteprima basta la memoria che PHP ha ancora: l'anagrafica va tutta in memoria per riconoscere i doppioni.
+	 * Pesi misurati con 20.000 e 50.000 schede, compreso il salvataggio dell'anteprima: circa 3,4 KB a scheda per i soci, 2 per la prima nota.
+	 *
+	 * @throws \InvalidArgumentException
+	 */
+	private static function assert_memory( int $people_rows, int $ledger_rows ): void {
+		$limit = wp_convert_hr_to_bytes( (string) ini_get( 'memory_limit' ) );
+		if ( $limit <= 0 ) {
+			return; // nessun limite
+		}
+		$in_registry = Plugin::people()->count_people();
+		$need        = max( $in_registry * ( $people_rows ? 3400 : 2000 ), $ledger_rows * 2700 ) + $people_rows * 600 + 6 * MB_IN_BYTES;
+		$used        = memory_get_usage( true );
+		if ( $need <= $limit - $used ) {
+			return;
+		}
+		$advised = (int) ( ceil( ( $used + $need ) / MB_IN_BYTES / 256 ) * 256 );
+		throw new \InvalidArgumentException( Texts::t( 'La memoria del server non basta per questo file: in anagrafica ci sono {n} schede e il limite di PHP è {limit} MB. Chiedi al tuo hosting di alzarlo (memory_limit) ad almeno {need} MB. Se il file ha molte righe, puoi anche dividerlo in file più piccoli.', array( 'n' => $in_registry, 'limit' => (int) round( $limit / MB_IN_BYTES ), 'need' => $advised ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- messaggio interno, mostrato solo dopo esc_html
 	}
 
 	/**
@@ -90,7 +112,7 @@ final class ImportService {
 
 	private static function existing_people(): array {
 		$out = array();
-		foreach ( Plugin::people()->search() as $e ) {
+		foreach ( Plugin::people()->search_match() as $e ) {
 			$out[] = array(
 				'id' => (int) $e['id'], 'card' => $e['card_number'], 'first' => $e['first_name'], 'last' => $e['last_name'], 'email' => $e['email'],
 				'tax' => $e['tax_code'], 'phone' => $e['phone'], 'type' => $e['type'], 'host_id' => (int) $e['host_person_id'], 'kind' => RuntsRules::kind( $e['subject_kind'] ?? '' ),
@@ -110,7 +132,7 @@ final class ImportService {
 			}
 		}
 		$people = array();
-		foreach ( Plugin::people()->search() as $p ) {
+		foreach ( Plugin::people()->search_match() as $p ) {
 			$people[] = array( 'id' => (int) $p['id'], 'card' => $p['card_number'], 'first' => $p['first_name'], 'last' => $p['last_name'] );
 		}
 		return array(
@@ -392,7 +414,7 @@ final class ImportService {
 		}
 		if ( null === self::$host_idx ) {
 			$idx = array( 'card' => array(), 'mail' => array(), 'name' => array() );
-			foreach ( Plugin::people()->search() as $p ) {
+			foreach ( Plugin::people()->search_match() as $p ) {
 				if ( MemberType::GUEST === $p['type'] ) {
 					continue;
 				}
@@ -440,7 +462,7 @@ final class ImportService {
 		if ( $late ) {
 			$by_card = array();
 			$by_name = array();
-			foreach ( $people->search() as $pe ) {
+			foreach ( $people->search_match() as $pe ) {
 				if ( ! empty( $pe['card_number'] ) ) {
 					$by_card[ Text::lower( (string) $pe['card_number'] ) ] = (int) $pe['id'];
 				}
@@ -460,8 +482,8 @@ final class ImportService {
 			}
 		}
 
-		$ledger->in_batch(
-			function () use ( $plan, $ledger, $batch, &$res, &$from, &$to, &$delta, &$new, &$member_rows ) {
+		$ledger->in_batch( // movimenti, iscrizioni e saldi: si salva tutto o niente
+			function () use ( $plan, $keep_balances, $people, $ledger, $batch, &$track, &$res, &$from, &$to, &$delta, &$new, &$member_rows ) {
 				$account = function ( array $acc ) use ( $ledger, &$new ) {
 					if ( ! empty( $acc['id'] ) ) {
 						return (int) $acc['id'];
@@ -494,8 +516,10 @@ final class ImportService {
 								$delta[ $acc_id ] = ( $delta[ $acc_id ] ?? 0 ) + ( 'income' === $d['type'] ? $d['cents'] : -$d['cents'] );
 							}
 							if ( 'membership' === ( $d['category_kind'] ?? '' ) && $d['person_id'] ) {
-								$who           = Plugin::people()->get( (int) $d['person_id'] );
-								$member_rows[] = array( (int) $d['person_id'], Athletes::card_year( $who ? (string) $who['type'] : '', $d['date'] )->label(), $tx );
+								$who  = Plugin::people()->get( (int) $d['person_id'] );
+								$pid  = (int) $d['person_id'];
+								$year = Athletes::card_year( $who ? (string) $who['type'] : '', $d['date'] )->label();
+								$member_rows[ $pid . '|' . $year ] = array( $pid, $year, $tx ); // una sola iscrizione per persona e anno, legata all'ultima quota del file
 							}
 							$from = null === $from || $d['date'] < $from ? $d['date'] : $from;
 							$to   = null === $to || $d['date'] > $to ? $d['date'] : $to;
@@ -516,31 +540,39 @@ final class ImportService {
 							break;
 					}
 				}
+				$track['accounts_created'] = array_values( $new );
+				// Iscrizioni dall'anno sociale delle quote importate (anche passate): la tessera "ricorda" gli anni pagati.
+				foreach ( $member_rows as $m ) {
+					try {
+						$person = $people->get( $m[0] );
+						if ( $person && MemberType::pays_fee( (string) $person['type'] ) ) {
+							$people->set_membership( $m[0], $m[1], true, 'import', $m[2] );
+							if ( ! self::membership_written( $m[2] ) ) { // il database ha rifiutato la scrittura: si annulla tutto
+								throw new \RuntimeException( 'Iscrizione non salvata: riprova.' );
+							}
+							$res['memberships']++;
+						}
+					} catch ( \InvalidArgumentException $e ) {
+						$res['failed'][] = 'iscrizione ' . $m[1] . ': ' . $e->getMessage();
+					}
+				}
+				// Movimenti storici: il saldo attuale dei conti già esistenti non deve cambiare.
+				if ( $keep_balances ) {
+					foreach ( $delta as $acc_id => $d ) {
+						$ledger->shift_opening( (int) $acc_id, -$d );
+						$track['shifts'][ (int) $acc_id ] = -$d;
+						$res['shifted']++;
+					}
+				}
+				Audit::log( 'import.ledger', 'ledger', null, array( 'created' => $res['created'], 'transfers' => $res['transfers'], 'duplicates' => $res['duplicates'], 'from' => $from, 'to' => $to, 'keep_balances' => $keep_balances ) );
 			}
 		);
-		$track['accounts_created'] = array_values( $new );
-		// Iscrizioni dall'anno sociale delle quote importate (anche passate): la tessera "ricorda" gli anni pagati.
-		foreach ( $member_rows as $m ) {
-			try {
-				$person = $people->get( $m[0] );
-				if ( $person && MemberType::pays_fee( (string) $person['type'] ) ) {
-					$people->set_membership( $m[0], $m[1], true, 'import', $m[2] );
-					$res['memberships']++;
-				}
-			} catch ( \InvalidArgumentException $e ) {
-				$res['failed'][] = 'iscrizione ' . $m[1] . ': ' . $e->getMessage();
-			}
-		}
-		// Movimenti storici: il saldo attuale dei conti già esistenti non deve cambiare.
-		if ( $keep_balances ) {
-			foreach ( $delta as $acc_id => $d ) {
-				$ledger->shift_opening( (int) $acc_id, -$d );
-				$track['shifts'][ (int) $acc_id ] = -$d;
-				$res['shifted']++;
-			}
-		}
-		Audit::log( 'import.ledger', 'ledger', null, array( 'created' => $res['created'], 'transfers' => $res['transfers'], 'duplicates' => $res['duplicates'], 'from' => $from, 'to' => $to, 'keep_balances' => $keep_balances ) );
 		return $res;
+	}
+
+	private static function membership_written( int $tx_id ): bool {
+		$db = Db::db();
+		return (int) $db->get_var( $db->prepare( 'SELECT COUNT(*) FROM ' . Db::t( 'memberships' ) . ' WHERE transaction_id = %d AND deleted_at IS NULL', $tx_id ) ) > 0;
 	}
 
 	// ---------- Cronologia e annullamento ----------
